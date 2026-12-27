@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>落日冲浪 · 摄像头体感版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10182d;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;overflow:hidden}
+iframe{display:block;width:100%;height:calc(100dvh - 56px);border:none}button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;font-weight:600;transition:.14s}button:hover{filter:brightness(1.12)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:wait}button:focus-visible{outline:3px solid #6effe9;outline-offset:3px} [hidden]{display:none!important}
+main{position:fixed;inset:0 0 56px;display:grid;align-items:center;justify-items:center;overflow:auto;background:linear-gradient(90deg,#0d12307a,transparent 60%),linear-gradient(0deg,#0c1b3977,transparent 70%);padding:28px}
+article{display:flex;width:min(1020px,94vw);align-items:center;justify-content:space-between;gap:24px}
+.brand{letter-spacing:.24em;font:800 italic 15px system-ui;color:#fff5dc;display:flex;align-items:center;gap:12px}.brand svg{width:46px;height:32px}
+h1{font-size:clamp(60px,7.25vw,110px);line-height:1.05;margin:20px 0 28px;letter-spacing:-.055em;font-weight:1000;transform:skew(-9deg);text-shadow:0 .07em #bc415a,0 .12em .25em #60284ba0;color:#fff1ba}
+p{line-height:1.65;margin:0}.lead{font-size:clamp(17px,1.9vw,24px);font-weight:750;text-shadow:0 2px 9px #232245}.sub{font-size:15px;color:#d5faff;margin-top:10px;font-weight:500}
+section{width:min(375px,42vw);border:1px solid #ffffff38;background:linear-gradient(155deg,#242043f7,#101730fa 70%);padding:23px;border-radius:25px;box-shadow:0 23px 60px #0a103454;flex:none}
+h2{font-size:19px;margin:0;display:flex;align-items:center;justify-content:space-between}em{font-size:12px;font-style:normal;color:#86efdf;background:#56e7d619;border-radius:20px;padding:5px 10px}
+#screen{position:relative;aspect-ratio:16/10;background:radial-gradient(ellipse at 50% 60%,#27365e,#10182f);overflow:hidden;border-radius:15px;margin:16px 0 10px;touch-action:none}
+#screen:before{content:"";position:absolute;inset:0;background:linear-gradient(#717ba615 1px,transparent 1px),linear-gradient(90deg,#717ba615 1px,transparent 1px);background-size:22px 22px}
+#hint,video{position:absolute;width:100%;height:100%;object-fit:cover}video{transform:scaleX(-1)}#ring{position:absolute;width:23%;height:48%;border:2px dashed #74ffe5;border-radius:50%;transform:translate(-50%,-50%);left:50%;top:50%;box-shadow:0 0 0 600px #0a0f2f40;pointer-events:none}
+#msg{min-height:44px;font-size:14px;line-height:1.5;color:#c4cde4;text-align:center;display:grid;place-items:center}
+#primary{width:100%;min-height:50px;border-radius:14px;font-weight:800;color:#211937;background:linear-gradient(110deg,#ffe682,#ffad59);font-size:17px;margin:8px 0 0}
+#other{display:block;margin:12px auto 0;font-size:14px;color:#ced5ee;padding:4px}
+footer{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 3vw;color:#c5d2e9;font-size:13px;background:#10162e;border-top:1px solid #ffffff14}
+#status{display:flex;align-items:center;gap:9px}i{display:inline-block;height:8px;width:8px;border-radius:50%;background:#8992a9}#status.on i{background:#66fadd;box-shadow:0 0 9px #66fadd99}
+#track{position:relative;width:min(23vw,260px);height:6px;background:#303853;border-radius:8px}#track:before{content:"";position:absolute;left:50%;background:#8492ae;width:1px;height:14px;top:-4px}#dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:13px;width:13px;border-radius:50%;background:#ffca6b}
+#tools{display:flex;gap:10px;align-items:center}#tools button{color:#91f5e1;font-size:13px;padding:8px}
+@media(max-width:730px){main{padding:16px 0}article{flex-direction:column;gap:18px;text-align:center}.brand{justify-content:center;font-size:12px}.brand svg{width:32px;height:20px}h1{font-size:54px;margin:10px 0 16px}.sub,#privacy{display:none}.lead{font-size:16px}section{width:min(340px,90vw);padding:16px}#screen{margin-top:10px}footer{font-size:11px;gap:6px}#tools{gap:0}#tools button{font-size:12px;padding:5px}#track{width:17vw}}
+@media(max-height:575px) and (min-width:660px){main{padding:8px}article{flex-direction:row}section{padding:12px;width:310px}#screen{margin:6px auto;width:min(240px,38vh)}#msg{min-height:26px;font-size:12px}#other{margin-top:4px}#primary{min-height:38px}h2{font-size:15px}h1{font-size:52px}}
+</style></head><body>
+<iframe title="落日冲浪游戏" sandbox="allow-scripts" allow="camera 'none'; microphone 'none'"></iframe>
+<main><article><div>
+<div class="brand"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M12 20a17 17 0 0 1 34 0M2 24Q9 19 16 24T30 24T44 24T58 24M2 33Q9 28 16 33T30 33T44 33T58 33"/></svg>SUNSET SURF</div>
+<h1>落日冲浪</h1><p class="lead">左右移头，穿过青色浮标门</p><p class="sub">45 秒计时赛 · 过门 100 分 · 连击最高每门 200 分</p></div>
+<section><h2><span id="heading">摄像头体感</span><em>本机处理</em></h2>
+<div id="screen">
+<svg id="hint" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#7488ac" stroke-width="2"><path d="M16 36V16H36 M284 16H304V36 M16 164V184H36 M284 184H304V164"/></g>
+<g fill="#435785" stroke="#9fb5e1" stroke-width="2.5"><path d="M89 182Q90 150 119 143L140 136V115H180V136L201 143Q230 150 231 182"/><path d="M121 81C117 21 203 21 199 81C199 110 181 132 160 132S121 110 121 81Z"/></g>
+<path fill="#263558" d="M120 80Q110 34 152 34Q204 27 200 83Q177 78 160 58Q150 75 120 80Z"/>
+<path stroke="#dbecff" stroke-width="5" d="M144 87V90M176 87V90"/><path stroke="#dbecff" stroke-width="3" d="M151 106Q160 114 169 106"/>
+<path stroke="#5ff9d6" stroke-width="5" d="M86 88H40L54 74M40 88L54 102M234 88H280L266 74M280 88L266 102"/></svg>
+<video autoplay muted playsinline hidden></video><div id="ring" hidden></div></div>
+<p id="msg" role="status">开启后坐正，让脸对准椭圆框。<br>画面不会录制或上传。</p>
+<button id="primary">开启摄像头</button><button id="other">使用键盘或拖动试玩</button>
+</section></article></main>
+<footer><div id="status"><i></i><span id="label">摄像头未开启</span></div><div id="track" hidden><div id="dot"></div></div><span id="privacy">摄像头仅用于追踪左右移动</span><div id="tools"><button id="center" hidden>重新校准</button><button id="off" hidden>关闭摄像头</button><button id="setup" hidden>体感设置</button></div></footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), frame=$('iframe'),v=$('video'),main=$('main'),ring=$('#ring'),primary=$('#primary'),other=$('#other'),msg=$('#msg');
+const html="<!doctype html><html lang=\"zh\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>落日冲浪<\/title>\n<style>\n*{box-sizing:border-box;user-select:none}body{margin:0;background:#102042;color:white;font:600 clamp(14px,2.3vh,22px) system-ui;overflow:hidden}canvas,main{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header{position:fixed;top:4%;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 6px #231741}button{cursor:pointer;border:0;font:inherit;color:white;border-radius:40px;background:#14143699;padding:.65em 1.2em}main{display:grid;place-content:center;text-align:center;background:#1b134226}section{padding:2em 1em;border-radius:28px;background:#121837e8;width:min(92vw,490px);border:1px solid #ffffff40}small{color:#65f4de;letter-spacing:.32em}h1{font:italic 1000 clamp(36px,min(10vw,8vh),68px) system-ui;margin:.15em;color:#ffe3a5}p{line-height:1.8;font-weight:500}#go{background:#ffca65;color:#241737;padding:.8em 3em;box-shadow:0 5px #e87651} [hidden]{display:none}@media(max-height:480px){section{padding:.6em}p{margin:.4em}}\n<\/style>\n<canvas id=\"sea\"><\/canvas><header hidden><b id=\"score\"><\/b><b id=\"clock\"><\/b><button id=\"pause\">暂停 Ⅱ<\/button><\/header>\n<main><section><small>SUNSET / SURF<\/small><h1>落日冲浪<\/h1><p id=\"desc\">45 秒内穿过尽可能多的青色浮标门<br>每门 100 分，连过每次多得 20 分<br>最高每门 200 分，漏门断连击<\/p><p>左右移头 · 拖动 · ← → 或 A D<\/p><button id=\"go\">开始冲浪<\/button><\/section><\/main>\n<script>\nlet headPosition = null, lastMotion = -Infinity, manualUntil = 0;\nfunction noteManualInput() { manualUntil = performance.now() + 700; }\nwindow.addEventListener('message', e => {\n  const d = e.data;\n  if (window.parent === window || e.source !== window.parent ||\n      !d || d.type !== 'motionplay:input' || d.version !== '1.0') return;\n  if (d.headX === null) { headPosition = null; return; }\n  if (!Number.isFinite(d.headX) || Math.abs(d.headX) > 1) return;\n  headPosition = (d.headX + 1) / 2;\n  lastMotion = performance.now();\n});\nfunction readHeadX() {\n  const now = performance.now();\n  if (now < manualUntil || now - lastMotion > 350) return null;\n  return headPosition;\n}\n\nconst $=s=>document.querySelector(s), c=$('canvas'),g=c.getContext('2d'),panel=$('main'),hud=$('header'),go=$('#go'),keys=new Set;\nlet W,H,R,X=.5,time=0,state='intro',gates=[],pts=0,combo=0,best=0,hits=0,drag=null,target=.5,flash='',until=0,last=0;\nfunction size(){W=innerWidth;H=innerHeight;R=Math.min(W*.94,H*1.45);let d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}\nonresize=size;size();\nfunction clearInput(){keys.clear();drag=null;headPosition=null;manualUntil=0;lastMotion=-Infinity}\nfunction mode(s){\n state=s;parent.postMessage({surfState:s},\"*\");clearInput();last=performance.now();panel.hidden=s==='play';hud.hidden=!panel.hidden;\n if(s==='pause'||s==='end'){\n $('h1').textContent=s==='pause'?'已暂停':pts+' 分';\n $('#desc').innerHTML='通过 '+hits+' / '+gates.filter(a=>a.done).length+' 道门 · 最长连击 '+best+'<br>剩余 '+Math.ceil(45-time)+' 秒';\n go.textContent=s==='pause'?'继续冲浪':'再来一局'}\n}\nfunction start(){if(state==='play')return;\n if(state!=='pause'){time=pts=combo=hits=best=until=0;X=.5;gates=[];\n let x=.5,i=0;for(let t=3;t<44.9;t+=t<35?1.65:1.18){x=Math.max(.16,Math.min(.84,x+[0,.29,-.32,-.26,.22,.33,-.27,-.32,.31][i++%9]));gates.push({x,t})}}\n mode('play')}\npanel.hidden=true;\nwindow.addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.surf==='start'){start();window.focus()}else if(e.data?.surf==='pause')lost()});\nparent.postMessage({surfState:state},\"*\");\ngo.onclick=start;$('#pause').onclick=()=>mode('pause');\nonkeydown=e=>{let k=e.code;if(['Space','Enter','ArrowLeft','ArrowRight','KeyA','KeyD','Escape','KeyP'].includes(k))e.preventDefault();if(e.repeat)return;\n if(k==='Space'||k==='Enter')start();\n if(k==='KeyP'||k==='Escape'){if(state==='play')mode('pause');else if(state==='pause')start()}\n if(state==='play')keys.add(k)};\nonkeyup=e=>keys.delete(e.code);\nfunction lost(){if(state==='play')mode('pause')}\nonblur=lost;document.onvisibilitychange=()=>{if(document.hidden)lost()};\nfunction point(e){if(drag===e.pointerId){target=Math.max(0,Math.min(1,(e.clientX-W/2)/(.84*R)+.5));noteManualInput()}}\nc.onpointerdown=e=>{if(state==='play'){drag=e.pointerId;c.setPointerCapture(drag);point(e)}};\nc.onpointermove=point;c.onpointercancel=c.onlostpointercapture=c.onpointerup=e=>{if(drag===e.pointerId)drag=null};\nfunction update(dt){\n time=Math.min(45,time+dt);\n let v=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'));\n if(v){noteManualInput();X=Math.min(1,Math.max(0,X+v*dt*.92))}\n else{if(drag!==null)noteManualInput();let u=drag!==null?target:readHeadX();if(u!==null)X+=(u-X)*(1-Math.exp(-16*dt))}\n for(let a of gates)if(!a.done&&time>=a.t){a.done=true;a.ok=Math.abs(X-a.x)<=.15;\n if(a.ok){hits++;let n=100+20*Math.min(combo++,5);pts+=n;best=Math.max(best,combo);flash='+'+n+'   ×'+combo}\n else{combo=0;flash='漏门'}until=time+.7}\n $('#score').textContent=pts+' 分  /  '+combo+' 连';$('#clock').textContent=Math.ceil(45-time)+' s';\n if(time>=45)mode('end')}\nfunction poly(col,...p){g.fillStyle=col;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()}\nfunction disk(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}\nfunction draw(){\n let h=H*.34,b=H*.82,grad=g.createLinearGradient(0,0,0,H);\n ['#49297d','#ee6384','#ffb666','#ffde89','#4ebfcc','#16609c','#122557'].forEach((s,i)=>grad.addColorStop([0,.2,.3,.3399,.34,.58,1][i],s));g.fillStyle=grad;g.fillRect(0,0,W,H);\n disk(W/2,h-H*.055,H*.104,'#fff2bd');\n for(let i=0;i<6;i++){g.fillStyle='#ff9878';g.fillRect(W/2-H*.11,h-i*H*.015,H*.22,H*.005)}\n for(let s of [-1,1]){g.save();if(s<0){g.translate(W,0);g.scale(-1,1)}\n poly('#a24c82',0,h,0,h*.57,W*.09,h*.76,W*.17,h*.69,W*.37,h);\n poly('#492d69',0,h,0,h*.74,W*.1,h*.84,W*.13,h*.8,W*.28,h);g.restore()}\n for(let i=1;i<190;i++){let z=(i*.618+time*.32)%1,y=h+z*z*H*.66,x=(i*.347%1)*W;g.fillStyle=i%3?'#a1ffff57':'#ffffff75';g.fillRect(x,y,3+z*z*R*.05,1+z*2);if(i%4===0){g.fillStyle='#ffe49b99';g.fillRect(W/2+(x/W-.5)*R*(.12+z*.34),y,R*.05,2)}}\n for(let a of [...gates].reverse()){\n let d=a.t-time;if(d>3||d<-.65)continue;\n let z=((3-d)/3)**2,y=h+z*(b-h),x=W/2+(a.x-.5)*R*.84*z,r=.126*R*z,col=a.done?(a.ok?'#ffe993':'#ff6559'):'#52ffda';\n g.fillStyle=col;g.fillRect(x-r,y,2*r,3);for(let s of [-1,1]){g.save();g.translate(x+r*s,y);g.scale(s,1);let l=Math.min(R*.14,H*.16)*z;\n poly('#15274e',-3,0,-3,-l,3,-l,3,0);poly(col,0,-l,l*.47,-l*.85,0,-l*.58);disk(0,0,l*.109,col);g.restore()}}\n let x=W/2+(X-.5)*R*.84,q=Math.min(R*.067,H*.084);\n g.save();g.translate(x,b);g.scale(q,q);\n for(let s of [-1,1])poly('#b8ffffa8',0,.26,s*.46,.55,s*1.6,3,0,2);\n poly('#112346',0,-1.24,.56,.62,.39,1,-.39,1,-.56,.62);\n poly('#ff744a',0,-1.34,.53,.48,.36,.81,-.36,.81,-.53,.48);\n poly('#ffedaa',0,-1.34,.13,.79,-.13,.79);disk(0,0,.35,'#222659');disk(0,-.11,.25,'#5cf3ea');g.restore();\n if(until>time){g.textAlign='center';g.font='bold '+Math.max(21,H*.044)+'px system-ui';g.fillStyle='#132653';g.fillText(flash,W/2,H*.23)}\n}\nfunction frame(t){let dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;if(state==='play')update(dt);draw();requestAnimationFrame(frame)}requestAnimationFrame(frame)\n<\/script><\/html>\n";
+const send=data=>frame.contentWindow.postMessage(data,'*');
+const clamp=(a,l,h)=>Math.max(l,Math.min(h,a));
+let stream=null,token=0,ready=false,playing=false,game='intro',camera=false,hasFrame=false,seekX=.5,seekY=.5,tracker=null,signal=0,loss=0,prev=-1,raf=0,lastGood=0,lastCheck=0;
+function status(text,good=false){$('#label').textContent=text;$('#status').classList.toggle('on',good)}
+function move(x){send({type:'motionplay:input',version:'1.0',headX:x});$('#dot').style.left=(50+50*(x??0))+'%'}
+function showCamera(on){
+ camera=on;v.hidden=ring.hidden=$('#off').hidden=$('#track').hidden=!on;$('#hint').hidden=$('#privacy').hidden=on;
+ $('#center').hidden=!on||!main.hidden;$('#setup').hidden=on||!main.hidden;
+}
+function idle(text='开启后坐正，让脸对准椭圆框。画面不会录制或上传。'){
+ ++token;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;tracker=null;hasFrame=false;showCamera(false);move(null);status('摄像头未开启');msg.textContent=text;primary.disabled=false;primary.textContent='开启摄像头';
+}
+function position(x,y){seekX=clamp(x,.15,.85);seekY=clamp(y,.25,.75);ring.style.left=seekX*100+'%';ring.style.top=seekY*100+'%'}
+$('#screen').onclick=e=>{if(!camera)return;let b=e.currentTarget.getBoundingClientRect();position((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);tracker=null};
+async function enable(){
+ if(!navigator.mediaDevices?.getUserMedia){idle('请在 Chrome 或 Safari 中直接打开本地试玩页。');return}
+ let id=++token;primary.disabled=true;primary.textContent='等待授权…';msg.textContent='请在浏览器提示中允许本次使用摄像头。';status('等待摄像头权限');
+ try{
+ const cam=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:400},frameRate:{ideal:30,max:60}}});
+ if(id!==token){cam.getTracks().forEach(t=>t.stop());return}
+ stream=cam;cam.getVideoTracks()[0].onended=()=>{if(id===token){settings();idle('摄像头已断开，请重新开启。')}};
+ v.srcObject=cam;await v.play();if(id!==token)return;
+ showCamera(true);position(.5,.5);status('等待校准');primary.textContent='校准并开始';primary.disabled=false;
+ msg.textContent='坐正，把眼睛和鼻子放进框内。也可以点画面里的鼻梁定位。';prev=-1;loop(performance.now());
+ }catch(e){if(id!==token)return;idle(({NotAllowedError:'未获得摄像头权限。请在地址栏左侧允许相机，再重试。',NotFoundError:'未发现摄像头，请连接摄像头后重试。',NotReadableError:'摄像头可能被占用，请关闭其他视频应用后重试。'})[e.name]||'无法启动摄像头，请检查系统相机权限后重试。')}
+}
+// Match the calibrated eye/nose patch in mirrored, low-resolution luminance frames.
+// Mean-normalised correlation cancels exposure shifts. A fixed template prevents drift.
+const w=192,h=120,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+const ctx=canvas.getContext('2d',{willReadFrequently:true}),gray=new Float32Array(w*h);
+function capture(){
+ let scale=Math.max(w/v.videoWidth,h/v.videoHeight),a=v.videoWidth*scale,b=v.videoHeight*scale;
+ ctx.setTransform(-1,0,0,1,w,0);ctx.drawImage(v,(w-a)/2,(h-b)/2,a,b);
+ let pixels=ctx.getImageData(0,0,w,h).data;
+ for(let i=0,j=0;i<gray.length;i++,j+=4)gray[i]=.3*pixels[j]+.58*pixels[j+1]+.12*pixels[j+2];
+ hasFrame=true;
+}
+function calibrate(x,y){
+ const offsets=[],base=[];
+ for(let j=-17;j<=17;j+=2)for(let i=-14;i<=14;i+=2)if(i*i/225+j*j/361<1){offsets.push(j*w+i);base.push(gray[y*w+x+j*w+i])}
+ let n=base.length,mean=base.reduce((a,b)=>a+b,0)/n,dev=Math.sqrt(base.reduce((a,b)=>a+(b-mean)**2,0)/n);if(dev<5)return null;
+ let ref=Float32Array.from(base,v=>(v-mean)/dev),off=Int32Array.from(offsets);
+ return {x,y,cx:x,cy:y,ref,off,n};
+}
+function find(t,wide){
+ let best=-2,bx=t.x,by=t.y,confidence=-2;
+ function test(x,y){
+ if(x<15||x>=w-15||y<18||y>=h-18)return;
+ let ix=y*w+x,sum=0,sq=0,product=0;
+ for(let k=0;k<t.n;k++){let v=gray[ix+t.off[k]];sum+=v;sq+=v*v;product+=v*t.ref[k]}
+ let variance=t.n*sq-sum*sum;if(variance<t.n*t.n*9)return;
+ let c=product/Math.sqrt(variance),s=c-(wide?.0005:.003)*(Math.abs(t.x-x)+Math.abs(t.y-y));
+ if(s>best){best=s;bx=x;by=y;confidence=c}
+ }
+ let rx=wide?65:15,ry=wide?26:9,ox=wide?t.cx:t.x,oy=wide?t.cy:t.y;
+ for(let j=-ry;j<=ry;j+=3)for(let i=-rx;i<=rx;i+=3)test(ox+i,oy+j);
+ let X=bx,Y=by;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)test(X+i,Y+j);
+ if(confidence<(wide?.56:.45))return null;
+ t.x=bx;t.y=by;return bx-t.cx
+}
+function loop(now){
+ if(!stream)return;
+ raf=requestAnimationFrame(loop);
+ if(v.readyState<2||document.hidden||v.currentTime===prev||now-lastCheck<28)return;
+ lastCheck=now;prev=v.currentTime;capture();
+ if(!tracker||!playing)return;
+ let dx=find(tracker,loss>2);
+ if(dx===null){loss++;if(now-lastGood>240){move(null);status('未跟上 · 请坐正')}if(now-lastGood>2200){settings();msg.textContent='追踪中断，请把脸对准框再校准。'}return}
+ lastGood=now;loss=0;
+ let raw=Math.sign(dx)*clamp((Math.abs(dx)-1.2)/24,0,1);signal+=.58*(raw-signal);
+ move(signal);status('体感已连接',true);
+}
+function play(useCam){
+ if(!ready)return;
+ if(useCam){
+ if(!hasFrame)return;
+ tracker=calibrate(Math.round(seekX*w),Math.round(seekY*h));
+ if(!tracker){msg.textContent='画面太暗或框内细节不足，请对准眼睛和鼻子。';return}
+ signal=0;loss=0;lastGood=performance.now();move(0);status('体感已连接',true)
+ }else idle();
+ main.hidden=true;showCamera(useCam);frame.focus();send({surf:'start'});
+}
+function settings(){
+ send({surf:'pause'});main.hidden=false;playing=false;tracker=null;move(null);showCamera(camera);
+ $('#heading').textContent='摄像头体感';if(camera){status('等待校准');primary.textContent='校准并继续';msg.textContent='坐正后重新校准。可点画面中的鼻梁移动定位框。'}
+}
+primary.onclick=()=>camera?play(true):enable();other.onclick=()=>play(false);
+$('#off').onclick=()=>{settings();idle()};$('#center').onclick=$('#setup').onclick=settings;
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||!e.data?.surfState)return;
+ ready=true;game=e.data.surfState;playing=game==='play';
+ if(playing){lastGood=performance.now();loss=0}
+ if(game==='end'&&camera){status('本局结束 · 可再来一局',true)}
+ if(game==='pause'&&camera)status('已暂停',true);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream){settings();idle('切换页面后已关闭摄像头，重新开启即可继续。')}});
+window.addEventListener('pagehide',()=>idle());
+window.addEventListener('keydown',e=>{if(e.code==='Enter'&&!main.hidden&&document.activeElement===document.body){e.preventDefault();primary.click()}});
+frame.srcdoc=html;
+</script></body></html>
